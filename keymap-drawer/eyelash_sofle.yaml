@@ -105,7 +105,7 @@ layers:
   - $$mdi:arrow-right-bold$$
   - {type: none}
   - {type: none}
-  - {t: '$$layer-pass-through$$', type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
   - {type: none}
   - {t: º, h: \, s: ª}
   - <
@@ -119,16 +119,16 @@ layers:
   - {type: none}
   - {type: none}
   - $$mdi:mouse-left-click-outline$$
-  - {t: '$$layer-pass-through$$', type: trans}
-  - {t: '$$layer-pass-through$$', type: trans}
-  - {t: '$$layer-pass-through$$', type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
   - {type: none}
   - {type: held}
   - {type: none}
-  - {t: '$$layer-pass-through$$', type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
   - {type: none}
-  - {t: '$$layer-pass-through$$', type: trans}
-  - {t: '$$layer-pass-through$$', type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
   - {type: none}
   Config:
   - {t: '$$mdi:toggle-switch$$', h: '$$mdi:bluetooth$$', s: '$$mdi:usb$$'}
