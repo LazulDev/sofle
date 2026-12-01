@@ -388,9 +388,8 @@ parse_config:
       shifted: "}"
     RIGHT_BRACE: "}"
     RBRC: "}"
-    GRAVE:
-      tap: "`"
-      shifted: "~"
+    GRAVE: "<"
+    LS(GRAVE): ">"
     TILDE: "~"
     NON_US_HASH: "#"
     NUHS: "#"
