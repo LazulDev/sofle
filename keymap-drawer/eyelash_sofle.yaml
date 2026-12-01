@@ -107,7 +107,7 @@ layers:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
-  - {t: º, h: '\', s: ª}
+  - {t: º, h: \, s: ª}
   - <
   - '>'
   - '|'
