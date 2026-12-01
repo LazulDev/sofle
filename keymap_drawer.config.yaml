@@ -100,7 +100,15 @@ draw_config:
   glyph_tap_size: 18
   glyph_hold_size: 15
   glyph_shifted_size: 15
-  glyphs: {}
+  glyphs:
+    layer-pass-through: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11h18"/>
+          <path d="M12 2v17" stroke-dasharray="3 3"/>
+          <path d="m8 16 4 5 4-5"/>
+        </g>
+      </svg>
   glyph_urls:
     tabler: https://unpkg.com/@tabler/icons/icons/outline/{}.svg
     tablerf: https://unpkg.com/@tabler/icons/icons/filled/{}.svg
@@ -113,7 +121,7 @@ parse_config:
   mark_alternate_layer_activators: true
   sticky_label: $$mdi:gesture-tap-hold$$
   trans_legend:
-    tap: $$mdi:chevron-down$$
+    tap: $$layer-pass-through$$
     type: trans
 
   raw_binding_map:
