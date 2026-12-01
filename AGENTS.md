@@ -1,3 +1,8 @@
+# Commits
+
+Escribe los mensajes de commit en inglés.
+Usa commits semánticos siguiendo Conventional Commits: `tipo(ámbito opcional): descripción`, por ejemplo, `feat(display): set WPM goal to 50` o `docs: update contribution instructions`.
+
 # Keymaps
 
 Al modificar una capa de un keymap, alinea con espacios los bindings de todas sus filas para que cada posición física del teclado se lea en la misma columna. Si un binding necesita más espacio, ensancha esa columna en toda la capa.
