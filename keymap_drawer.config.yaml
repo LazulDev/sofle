@@ -334,7 +334,8 @@ parse_config:
       tap: '\'
       shifted: "|"
     PIPE: "|"
-    NON_US_BACKSLASH: \
+    NON_US_BACKSLASH: {tap: 'º', shifted: 'ª', hold: '\'}
+    RA(NON_US_BACKSLASH): '\'
     PIPE2: "|"
     NON_US_BSLH: "|"
     SEMICOLON:
