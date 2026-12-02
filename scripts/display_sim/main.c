@@ -3,7 +3,7 @@
 #include "display_views.h"
 
 static struct left_display_state left = {
-    .goal = PREVIEW_WPM_GOAL, .battery = 84, .usb_powered = true, .profile = 1, .profile_count = 5,
+    .goal = SOFLE_WPM_GOAL, .battery = 84, .usb_powered = true, .profile = 1, .profile_count = 5,
     .signal = SIG_BT, .layer = "Write",
 };
 static struct right_display_state right = {

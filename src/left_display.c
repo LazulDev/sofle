@@ -49,7 +49,7 @@ struct left_display_state left_display_read(void) {
     return (struct left_display_state){
         .view = atomic_get(&selected),
         .wpm = zmk_wpm_get_state(),
-        .goal = CONFIG_NICE_VIEW_GEM_WPM_FIXED_RANGE_MAX,
+        .goal = SOFLE_WPM_GOAL,
         .battery = zmk_battery_state_of_charge(),
         .usb_powered = nrf_power_usbregstatus_vbusdet_get(NRF_POWER),
         .signal = display_current_signal(),
@@ -59,6 +59,6 @@ struct left_display_state left_display_read(void) {
     };
 }
 
-lv_obj_t *__wrap_zmk_display_status_screen(void) {
+lv_obj_t *zmk_display_status_screen(void) {
     return left_display_create();
 }

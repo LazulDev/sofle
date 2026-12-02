@@ -4,6 +4,8 @@
 #include <lvgl.h>
 #include "display_message.h"
 
+#define SOFLE_WPM_GOAL 50
+
 enum view { BONGO, LUNA, NUMBER, GAUGE, GRAPH, VIEW_COUNT };
 enum scene { CRYSTAL, CAT, HEAD, ASTRONAUT, PIKACHU, LOGO, SCENE_COUNT };
 

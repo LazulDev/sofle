@@ -42,7 +42,7 @@ struct right_display_state right_display_read(void) {
     };
 }
 
-lv_obj_t *__wrap_zmk_display_status_screen(void) {
+lv_obj_t *zmk_display_status_screen(void) {
     return right_display_create();
 }
 #endif

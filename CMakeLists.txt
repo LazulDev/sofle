@@ -1,7 +1,5 @@
 if(CONFIG_BOARD_EYELASH_SOFLE_LEFT AND CONFIG_ZMK_DISPLAY)
   target_sources(app PRIVATE src/left_display.c src/left_view.c)
-  # Keep the nice_view_gem shield's panel and bus configuration.
-  target_link_options(zephyr_interface INTERFACE -Wl,--wrap=zmk_display_status_screen)
 endif()
 if(CONFIG_ZMK_DISPLAY AND (CONFIG_BOARD_EYELASH_SOFLE_LEFT OR CONFIG_BOARD_EYELASH_SOFLE_RIGHT))
   target_sources(app PRIVATE src/right_display.c)
@@ -10,5 +8,4 @@ if(CONFIG_ZMK_DISPLAY AND CONFIG_BOARD_EYELASH_SOFLE_LEFT)
   target_sources(app PRIVATE src/display_relay.c)
 elseif(CONFIG_ZMK_DISPLAY AND CONFIG_BOARD_EYELASH_SOFLE_RIGHT)
   target_sources(app PRIVATE src/right_scene.c)
-  target_link_options(zephyr_interface INTERFACE -Wl,--wrap=zmk_display_status_screen)
 endif()
