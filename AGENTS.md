@@ -18,4 +18,4 @@ Cuando cambies un binding en `config/eyelash_sofle.keymap`, comprueba que su pos
 
 # Pantallas
 
-Cuando modifiques las geometrías o vistas de `src/left_display.c` o `src/right_display.c`, ejecuta `python scripts/render_display_previews.py` y comprueba las galerías de `docs/display-previews/`. El workflow **Render display previews** también las regenera automáticamente al subir los cambios.
+Cuando modifiques las vistas compartidas de `src/left_view.c` o `src/right_scene.c`, recompila el simulador Zephyr siguiendo el README. Ejecuta `python scripts/render_display_previews.py` y revisa ambas galerías en `docs/display-previews/`. El workflow **Render display previews** también las regenera al subir los cambios.

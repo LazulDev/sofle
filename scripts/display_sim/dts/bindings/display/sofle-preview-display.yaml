@@ -1,0 +1,3 @@
+description: In-memory nice!view framebuffer for the native display preview
+compatible: "sofle-preview-display"
+include: display-controller.yaml

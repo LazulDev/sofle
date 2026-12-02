@@ -52,7 +52,7 @@ La izquierda recuerda la vista al reiniciar. El velocímetro y la gráfica tiene
 
 ### Previsualización
 
-Las galerías se generan a partir de las geometrías definidas en el código de las pantallas. Se actualizan automáticamente al modificar `src/left_display.c`, `src/right_display.c` o el propio renderizador.
+Zephyr ejecuta en `native_posix_64` los mismos widgets LVGL que el firmware y captura las filas que recibe el panel simulado de **160 × 68 píxeles, a 1 bit por píxel**. La batería, la conexión, la capa y las muestras de WPM son datos de ejemplo reproducibles. Cada celda amplía una captura 4× sin interpolación.
 
 #### Mitad izquierda
 
@@ -62,10 +62,17 @@ Las galerías se generan a partir de las geometrías definidas en el código de 
 
 ![Escenas de la pantalla derecha](./docs/display-previews/right-scenes.png)
 
-Para regenerarlas localmente:
+El workflow **Render display previews** compila el simulador, comprueba que dos ejecuciones producen las mismas galerías y actualiza los PNG. Para reproducirlo en Linux con GCC, CMake, Ninja, gperf y device-tree-compiler, ejecuta desde la raíz del repo en un entorno virtual Python 3.12:
 
 ```shell
-python -m pip install Pillow==13.0.0
+repo="$PWD"
+python -m pip install west PyYAML Pillow==13.0.0
+mkdir -p build/preview-workspace
+cd build/preview-workspace
+# Solo la primera vez, en un directorio vacío
+python "$repo/scripts/display_sim/setup_workspace.py"
+ZEPHYR_TOOLCHAIN_VARIANT=host west build -b native_posix_64 -s "$repo/scripts/display_sim" -d "$repo/build/preview"
+cd "$repo"
 python scripts/render_display_previews.py
 ```
 
