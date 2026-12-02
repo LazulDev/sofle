@@ -50,6 +50,25 @@ Para cambiar de vista, mantén pulsada **CAPA** y pulsa la tecla indicada. Cada 
 
 La izquierda recuerda la vista al reiniciar. El velocímetro y la gráfica tienen una escala de **0 a 50 WPM**. La gráfica recoge una muestra por segundo durante 24 segundos. La derecha arranca con el cristal y muestra avisos breves al ajustar el RGB, cambiar de perfil Bluetooth o salida USB/BLE, y activar o desactivar Caps Lock.
 
+### Previsualización
+
+Las galerías se generan a partir de las geometrías definidas en el código de las pantallas. Se actualizan automáticamente al modificar `src/left_display.c`, `src/right_display.c` o el propio renderizador.
+
+#### Mitad izquierda
+
+![Vistas de la pantalla izquierda](./docs/display-previews/left-views.png)
+
+#### Mitad derecha
+
+![Escenas de la pantalla derecha](./docs/display-previews/right-scenes.png)
+
+Para regenerarlas localmente:
+
+```shell
+python -m pip install Pillow==13.0.0
+python scripts/render_display_previews.py
+```
+
 ## Mejoras futuras
 
 Funcionalidades previstas y propuestas para explorar en este teclado:
