@@ -39,7 +39,7 @@ def render(simulator: Path) -> dict[Path, Image.Image]:
         "left": ["Bongo Cat", "Luna", "Número", "Velocímetro", "Gráfica"],
         "right": ["Cristal", "Gato", "Cabeza 3D", "Astronauta", "Pikachu", "LazulDev"],
     }
-    run = subprocess.run([simulator.resolve(), "-stop_at=35"], stdout=subprocess.PIPE,
+    run = subprocess.run([simulator.resolve(), "-no-rt", "-stop_at=60"], stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT, text=True, check=True, timeout=90)
     frames = {}
     lines = iter(run.stdout.splitlines())

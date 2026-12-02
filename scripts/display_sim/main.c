@@ -12,7 +12,8 @@ struct left_display_state left_display_read(void) { return left; }
 struct right_display_state right_display_read(void) { return right; }
 
 static void advance(unsigned ms) {
-    for (unsigned elapsed = 0; elapsed < ms; elapsed += 10) {
+    int64_t deadline = k_uptime_get() + ms;
+    while (k_uptime_get() < deadline) {
         k_msleep(10);
         lv_timer_handler();
     }
