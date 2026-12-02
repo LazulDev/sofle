@@ -17,12 +17,13 @@ FONT = ImageFont.load_default()
 
 
 def scaled(image: Image.Image) -> Image.Image:
-    return image.resize((WIDTH * SCALE, HEIGHT * SCALE), Image.Resampling.NEAREST)
+    portrait = image.transpose(Image.Transpose.ROTATE_90)
+    return portrait.resize((HEIGHT * SCALE, WIDTH * SCALE), Image.Resampling.NEAREST)
 
 
-def sheet(items: list[tuple[str, Image.Image]], columns: int = 2) -> Image.Image:
+def sheet(items: list[tuple[str, Image.Image]], columns: int = 3) -> Image.Image:
     label_height = 22
-    cell_width, cell_height = WIDTH * SCALE, HEIGHT * SCALE + label_height
+    cell_width, cell_height = HEIGHT * SCALE, WIDTH * SCALE + label_height
     rows = (len(items) + columns - 1) // columns
     result = Image.new("RGB", (columns * cell_width, rows * cell_height), "#18181b")
     draw = ImageDraw.Draw(result)
@@ -30,7 +31,7 @@ def sheet(items: list[tuple[str, Image.Image]], columns: int = 2) -> Image.Image
         x = index % columns * cell_width
         y = index // columns * cell_height
         result.paste(scaled(preview).convert("RGB"), (x, y))
-        draw.text((x + 8, y + HEIGHT * SCALE + 5), label, fill="white", font=FONT)
+        draw.text((x + 8, y + WIDTH * SCALE + 5), label, fill="white", font=FONT)
     return result
 
 

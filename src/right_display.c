@@ -9,15 +9,27 @@
 #include <zephyr/kernel.h>
 #include <zephyr/sys/atomic.h>
 #include <zmk/battery.h>
+#include <hal/nrf_power.h>
+#include <zmk/events/split_peripheral_status_changed.h>
 
 #include "display_views.h"
 
-static atomic_t scene_index, pending_notice;
+static atomic_t scene_index, pending_notice, host_signal;
+
+static int signal_link_changed(const zmk_event_t *event) {
+    if (!as_zmk_split_peripheral_status_changed(event)->connected)
+        atomic_set(&host_signal, SIG_UNKNOWN);
+    return ZMK_EV_EVENT_BUBBLE;
+}
+ZMK_LISTENER(display_signal_link, signal_link_changed);
+ZMK_SUBSCRIPTION(display_signal_link, zmk_split_peripheral_status_changed);
 
 struct right_display_state right_display_read(void) {
     return (struct right_display_state){
+        .signal = atomic_get(&host_signal),
         .scene = atomic_get(&scene_index),
         .battery = zmk_battery_state_of_charge(),
+        .usb_powered = nrf_power_usbregstatus_vbusdet_get(NRF_POWER),
         .notice = atomic_set(&pending_notice, 0),
     };
 }
@@ -31,6 +43,8 @@ static int press(struct zmk_behavior_binding *binding, struct zmk_behavior_bindi
 #if !IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
     if (binding->param1 == NEXT_SCENE) {
         atomic_set(&scene_index, (atomic_get(&scene_index) + 1) % SCENE_COUNT);
+    } else if (binding->param1 == SIG_UPDATE) {
+        atomic_set(&host_signal, binding->param2);
     } else {
         atomic_set(&pending_notice, (binding->param1 << 8) | binding->param2);
     }

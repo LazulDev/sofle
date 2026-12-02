@@ -2,20 +2,24 @@
 
 #include <stdbool.h>
 #include <lvgl.h>
+#include "display_message.h"
 
 enum view { BONGO, LUNA, NUMBER, GAUGE, GRAPH, VIEW_COUNT };
 enum scene { CRYSTAL, CAT, HEAD, ASTRONAUT, PIKACHU, LOGO, SCENE_COUNT };
 
 struct left_display_state {
     enum view view;
-    unsigned wpm, goal, battery, profile;
-    bool ble, connected;
+    unsigned wpm, goal, battery, profile, profile_count;
+    bool usb_powered;
+    enum display_signal signal;
     const char *layer;
 };
 
 struct right_display_state {
     enum scene scene;
     unsigned battery, notice;
+    bool usb_powered;
+    enum display_signal signal;
 };
 
 struct left_display_state left_display_read(void);

@@ -1,5 +1,6 @@
 #include <string.h>
 #include <zephyr/kernel.h>
+#include <zephyr/init.h>
 #include <zmk/behavior.h>
 #include <zmk/event_manager.h>
 #include <zmk/endpoints.h>
@@ -17,11 +18,27 @@ static void send_message(enum display_message kind, uint8_t value) {
     zmk_split_central_invoke_behavior(0, &binding, event, true);
 }
 
-static atomic_t ble_output;
-
-bool display_uses_ble(void) {
-    return atomic_get(&ble_output);
+enum display_signal display_current_signal(void) {
+    if (zmk_endpoints_selected().transport == ZMK_TRANSPORT_USB) return SIG_USB;
+    if (zmk_ble_active_profile_is_open()) return SIG_BT_OPEN;
+    return zmk_ble_active_profile_is_connected() ? SIG_BT : SIG_BT_OFFLINE;
 }
+
+/* Re-send a snapshot for a peripheral which booted or reconnected after the
+ * last host endpoint event. Snapshot messages do not generate notices. */
+static void sync_signal(struct k_work *work);
+static K_WORK_DELAYABLE_DEFINE(signal_work, sync_signal);
+
+static void sync_signal(struct k_work *work) {
+    send_message(SIG_UPDATE, display_current_signal());
+    k_work_reschedule(&signal_work, K_SECONDS(5));
+}
+
+static int init_signal(void) {
+    k_work_schedule(&signal_work, K_SECONDS(1));
+    return 0;
+}
+SYS_INIT(init_signal, APPLICATION, CONFIG_APPLICATION_INIT_PRIORITY);
 
 static int display_event(const zmk_event_t *event) {
     const struct zmk_endpoint_changed *output = as_zmk_endpoint_changed(event);
@@ -30,9 +47,9 @@ static int display_event(const zmk_event_t *event) {
     static bool caps;
     if (output) {
         bool ble = output->endpoint.transport == ZMK_TRANSPORT_BLE;
-        atomic_set(&ble_output, ble);
         send_message(OUTPUT, ble);
     }
+    if (output || profile) k_work_reschedule(&signal_work, K_NO_WAIT);
     if (profile) send_message(BT_PROFILE, profile->index + 1);
     if (leds && caps != !!(leds->indicators & BIT(1))) {
         caps = !caps;

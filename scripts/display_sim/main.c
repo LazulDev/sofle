@@ -3,10 +3,10 @@
 #include "display_views.h"
 
 static struct left_display_state left = {
-    .goal = PREVIEW_WPM_GOAL, .battery = 84, .profile = 2,
-    .ble = true, .connected = true, .layer = "Write",
+    .goal = PREVIEW_WPM_GOAL, .battery = 84, .usb_powered = true, .profile = 1, .profile_count = 5,
+    .signal = SIG_BT, .layer = "Write",
 };
-static struct right_display_state right = {.battery = 76};
+static struct right_display_state right = {.battery = 76, .signal = SIG_BT};
 
 struct left_display_state left_display_read(void) { return left; }
 struct right_display_state right_display_read(void) { return right; }
@@ -48,7 +48,11 @@ int main(void) {
     lv_scr_load(right_display_create());
     for (int i = 0; i < SCENE_COUNT; ++i) {
         right.scene = i;
-        advance(300);
+        /* Show the face and the Pokémon after their opening frames. */
+        unsigned dwell = 300;
+        if (i == HEAD) dwell = 600;
+        if (i == PIKACHU) dwell = 1300;
+        advance(dwell);
         capture("right", i);
     }
     printk("PREVIEWS COMPLETE\n");

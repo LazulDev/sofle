@@ -6,6 +6,7 @@
 #include <drivers/behavior.h>
 #include <zmk/behavior.h>
 #include <zmk/battery.h>
+#include <hal/nrf_power.h>
 #include <zmk/ble.h>
 #include "display_message.h"
 #include <zmk/keymap.h>
@@ -50,9 +51,10 @@ struct left_display_state left_display_read(void) {
         .wpm = zmk_wpm_get_state(),
         .goal = CONFIG_NICE_VIEW_GEM_WPM_FIXED_RANGE_MAX,
         .battery = zmk_battery_state_of_charge(),
-        .ble = display_uses_ble(),
-        .profile = zmk_ble_active_profile_index() + 1,
-        .connected = zmk_ble_active_profile_is_connected(),
+        .usb_powered = nrf_power_usbregstatus_vbusdet_get(NRF_POWER),
+        .signal = display_current_signal(),
+        .profile = zmk_ble_active_profile_index(),
+        .profile_count = ZMK_BLE_PROFILE_COUNT,
         .layer = zmk_keymap_layer_name(zmk_keymap_highest_layer_active()),
     };
 }
