@@ -45,12 +45,7 @@ static int display_event(const zmk_event_t *event) {
     const struct zmk_ble_active_profile_changed *profile = as_zmk_ble_active_profile_changed(event);
     const struct zmk_hid_indicators_changed *leds = as_zmk_hid_indicators_changed(event);
     static bool caps;
-    if (output) {
-        bool ble = output->endpoint.transport == ZMK_TRANSPORT_BLE;
-        send_message(OUTPUT, ble);
-    }
     if (output || profile) k_work_reschedule(&signal_work, K_NO_WAIT);
-    if (profile) send_message(BT_PROFILE, profile->index + 1);
     if (leds && caps != !!(leds->indicators & BIT(1))) {
         caps = !caps;
         send_message(DISPLAY_MSG_CAPS_LOCK, caps);

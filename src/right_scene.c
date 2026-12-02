@@ -36,8 +36,6 @@ static void refresh_scene(lv_timer_t *timer) {
         unsigned arg = state.notice & 255;
         switch (state.notice >> 8) {
         case RGB_CHANGE: snprintf(notice, sizeof(notice), "Ajuste RGB"); break;
-        case BT_PROFILE: snprintf(notice, sizeof(notice), "BT %u", arg); break;
-        case OUTPUT: snprintf(notice, sizeof(notice), "%s", arg ? "BLE" : "USB"); break;
         case DISPLAY_MSG_CAPS_LOCK: snprintf(notice, sizeof(notice), "Caps %s", arg ? "ON" : "OFF"); break;
         }
         notice_started = now;

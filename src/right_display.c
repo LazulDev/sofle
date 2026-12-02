@@ -45,7 +45,7 @@ static int press(struct zmk_behavior_binding *binding, struct zmk_behavior_bindi
         atomic_set(&scene_index, (atomic_get(&scene_index) + 1) % SCENE_COUNT);
     } else if (binding->param1 == SIG_UPDATE) {
         atomic_set(&host_signal, binding->param2);
-    } else {
+    } else if (binding->param1 == RGB_CHANGE || binding->param1 == DISPLAY_MSG_CAPS_LOCK) {
         atomic_set(&pending_notice, (binding->param1 << 8) | binding->param2);
     }
 #endif
