@@ -36,7 +36,7 @@ static int display_event(const zmk_event_t *event) {
     if (profile) send_message(BT_PROFILE, profile->index + 1);
     if (leds && caps != !!(leds->indicators & BIT(1))) {
         caps = !caps;
-        send_message(CAPS, caps);
+        send_message(DISPLAY_MSG_CAPS_LOCK, caps);
     }
     return ZMK_EV_EVENT_BUBBLE;
 }

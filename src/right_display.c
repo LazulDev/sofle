@@ -65,7 +65,7 @@ static void refresh_scene(lv_timer_t *timer) {
         case RGB_CHANGE: lv_label_set_text(caption, "Ajuste RGB"); break;
         case BT_PROFILE: lv_label_set_text_fmt(caption, "BT %u", arg); break;
         case OUTPUT: lv_label_set_text(caption, arg ? "BLE" : "USB"); break;
-        case CAPS: lv_label_set_text(caption, arg ? "Caps ON" : "Caps OFF"); break;
+        case DISPLAY_MSG_CAPS_LOCK: lv_label_set_text(caption, arg ? "Caps ON" : "Caps OFF"); break;
         }
         notice_started = lv_tick_get();
         showing_notice = true;
