@@ -40,8 +40,13 @@ int main(void) {
         left.wpm = samples[i];
         advance(1000);
     }
+    const enum display_signal signals[VIEW_COUNT] = {
+        [BONGO] = SIG_BT, [LUNA] = SIG_BT_OPEN, [NUMBER] = SIG_BT_OFFLINE,
+        [GAUGE] = SIG_USB, [GRAPH] = SIG_BT,
+    };
     for (int i = 0; i < VIEW_COUNT; ++i) {
         left.view = i;
+        left.signal = signals[i];
         advance(300);
         capture("left", i);
     }

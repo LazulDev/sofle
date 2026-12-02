@@ -39,7 +39,7 @@ Cada atajo actúa solo sobre la mitad donde lo pulsas. El reinicio normal conser
 
 ## Pantallas
 
-Cada mitad muestra su propio porcentaje de batería. La izquierda indica también la salida seleccionada (USB o BLE), el perfil Bluetooth (del 1 al 5), su conexión (`+` conectado, `-` desconectado) y la capa activa.
+Cada mitad muestra su propio porcentaje de batería y un icono de la salida activa (USB o BLE). En BLE, el icono muestra ondas cuando el perfil activo está sin emparejar, aparece tachado cuando está emparejado pero desconectado y muestra el símbolo de Bluetooth cuando está conectado. La izquierda indica también el perfil activo (del 1 al 5) y la capa.
 
 Para cambiar de vista, mantén pulsada **CAPA** y pulsa la tecla indicada. Cada toque avanza una vista.
 

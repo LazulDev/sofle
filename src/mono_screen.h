@@ -116,7 +116,7 @@ static inline void draw_signal(struct mono_screen *panel, enum display_signal si
     case SIG_BT_OPEN: icon = &sig_bt_unbonded; break;
     default: lettering(panel, 47, 4, "-", 1); return;
     }
-    const int left = 40, width = 24, height = 15;
+    const int left = 43, width = 24, height = 15;
     int x = left + (width - icon->width) / 2;
     int y = (height - icon->height) / 2;
     for (int row = 0; row < height; ++row)
