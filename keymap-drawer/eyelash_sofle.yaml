@@ -175,9 +175,9 @@ layers:
   - {type: none}
   - $$mdi:lightbulb-auto-outline$$
   - {type: none}
-  - {type: none}
+  - {t: '$$mdi:monitor$$', h: WPM}
   - {t: '$$mdi:arrow-right-bold$$', h: Efecto}
-  - {type: none}
+  - {t: '$$mdi:monitor$$', h: Escena}
   - {type: none}
   - {type: none}
   - {type: none}
