@@ -37,6 +37,28 @@ Mantén pulsada **CAPA** (`BT | RGB | Sound`), la tecla del pulgar derecho junto
 
 Cada atajo actúa solo sobre la mitad donde lo pulsas. El reinicio normal conserva los emparejamientos Bluetooth y la configuración guardada.
 
+## Pantallas
+
+Cada mitad muestra su propio porcentaje de batería. La izquierda indica también la salida seleccionada (USB o BLE), el perfil Bluetooth (del 1 al 5), su conexión (`+` conectado, `-` desconectado) y la capa activa.
+
+Para cambiar de vista, mantén pulsada **CAPA** y pulsa la tecla indicada. Cada toque avanza una vista.
+
+| Pantalla | Teclas en Config | Vistas en orden |
+| --- | --- | --- |
+| Izquierda | **B** | Bongo Cat, Luna, número, velocímetro y gráfica |
+| Derecha | **N** | Cristal giratorio, gato, cabeza 3D, astronauta, Pikachu y monograma LazulDev |
+
+La izquierda recuerda la vista al reiniciar. El velocímetro y la gráfica tienen una escala de **0 a 50 WPM**. La gráfica recoge una muestra por segundo durante 24 segundos. La derecha arranca con el cristal y muestra avisos breves al ajustar el RGB, cambiar de perfil Bluetooth o salida USB/BLE, y activar o desactivar Caps Lock.
+
+## Mejoras futuras
+
+Funcionalidades previstas y propuestas para explorar en este teclado:
+
+- **Batería:** incorporar una curva de descarga LiPo para estimar el porcentaje de carga con más precisión.
+- **Efectos RGB:** incorporar los efectos del repositorio de referencia que falten, salvo Heatmap, respetando los controles RGB actuales.
+- **Heatmap:** explorar la viabilidad de iluminar cada tecla al pulsarla y apagarla progresivamente, según las posibilidades del hardware.
+- **Indicaciones RGB por capa:** explorar la viabilidad de destacar con colores la capa activa y sus funciones, superponiéndolos al efecto RGB.
+
 ## Compilación
 El firmware se compila automáticamente a través de GitHub Actions al realizar un «push». Descarga los archivos .uf2 desde la pestaña «Actions».
 
