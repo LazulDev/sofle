@@ -23,8 +23,9 @@ struct mono_screen {
 
 static inline lv_obj_t *mono_create(struct mono_screen *panel) {
     lv_obj_t *root = lv_obj_create(NULL);
-    memset(panel->data + 4, 255, 4);
-    panel->data[3] = 255;
+    /* Zephyr's MONO01 output maps LVGL white to black on the nice!view panel. */
+    static const uint8_t palette[] = {255, 255, 255, 255, 0, 0, 0, 255};
+    memcpy(panel->data, palette, sizeof(palette));
     panel->descriptor = (lv_img_dsc_t){
         .header = {.cf = LV_IMG_CF_INDEXED_1BIT, .w = PANEL_W, .h = PANEL_H},
         .data_size = sizeof(panel->data), .data = panel->data,
