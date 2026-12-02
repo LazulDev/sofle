@@ -8,7 +8,6 @@ if(CONFIG_ZMK_DISPLAY AND (CONFIG_BOARD_EYELASH_SOFLE_LEFT OR CONFIG_BOARD_EYELA
 endif()
 if(CONFIG_ZMK_DISPLAY AND CONFIG_BOARD_EYELASH_SOFLE_LEFT)
   target_sources(app PRIVATE src/display_relay.c)
-  target_link_options(zephyr_interface INTERFACE -Wl,--wrap=zmk_behavior_invoke_binding)
 elseif(CONFIG_ZMK_DISPLAY AND CONFIG_BOARD_EYELASH_SOFLE_RIGHT)
   target_sources(app PRIVATE src/right_scene.c)
   target_link_options(zephyr_interface INTERFACE -Wl,--wrap=zmk_display_status_screen)

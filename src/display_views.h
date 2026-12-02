@@ -17,8 +17,8 @@ struct left_display_state {
 
 struct right_display_state {
     enum scene scene;
-    unsigned battery, notice;
-    bool usb_powered;
+    unsigned battery;
+    bool usb_powered, caps_lock, rgb_on;
     enum display_signal signal;
 };
 

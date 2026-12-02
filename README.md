@@ -48,7 +48,7 @@ Para cambiar de vista, mantén pulsada **CAPA** y pulsa la tecla indicada. Cada 
 | Izquierda | **B** | Bongo Cat, Luna, número, velocímetro y gráfica |
 | Derecha | **N** | Cristal giratorio, gato, cabeza 3D, astronauta, Pikachu y monograma LazulDev |
 
-La izquierda recuerda la vista al reiniciar. El velocímetro y la gráfica tienen una escala de **0 a 50 WPM**. La gráfica recoge una muestra por segundo durante 24 segundos. La derecha arranca con el cristal y muestra avisos breves al ajustar el RGB, cambiar de perfil Bluetooth o salida USB/BLE, y activar o desactivar Caps Lock.
+La izquierda recuerda la vista al reiniciar. El velocímetro y la gráfica tienen una escala de **0 a 50 WPM**. La gráfica recoge una muestra por segundo durante 24 segundos. La derecha arranca con el cristal. En el pie de cualquier escena aparece una **A** negra sobre fondo blanco mientras Caps Lock está activo y un **LED** mientras la iluminación RGB de esa mitad está encendida.
 
 ### Previsualización
 

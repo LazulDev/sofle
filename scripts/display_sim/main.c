@@ -6,7 +6,9 @@ static struct left_display_state left = {
     .goal = PREVIEW_WPM_GOAL, .battery = 84, .usb_powered = true, .profile = 1, .profile_count = 5,
     .signal = SIG_BT, .layer = "Write",
 };
-static struct right_display_state right = {.battery = 76, .signal = SIG_BT};
+static struct right_display_state right = {
+    .battery = 76, .signal = SIG_BT, .caps_lock = true, .rgb_on = true,
+};
 
 struct left_display_state left_display_read(void) { return left; }
 struct right_display_state right_display_read(void) { return right; }
