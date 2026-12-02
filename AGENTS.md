@@ -2,6 +2,7 @@
 
 Escribe los mensajes de commit en inglés.
 Usa commits semánticos siguiendo Conventional Commits: `tipo(ámbito opcional): descripción`, por ejemplo, `feat(display): set WPM goal to 50` o `docs: update contribution instructions`.
+Realiza los commits y pushes de este repositorio con la conexión personal de GitHub `LazulDev`. No uses la cuenta laboral `maria-sanchez-gs` para escribir en el repositorio.
 
 # Keymaps
 
