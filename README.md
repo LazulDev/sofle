@@ -33,7 +33,7 @@ La distribución seleccionada sigue activa al soltar el pulgar. La pantalla izqu
 
 ### Atajos de reinicio y flasheo
 
-Mantén pulsada **CAPA** (`BT | RGB | Sound`), la tecla del pulgar derecho junto a Espacio. Sin soltarla, pulsa **RESET** o **BOOT** en el borde exterior de la mitad que quieras reiniciar.
+Mantén pulsada **CAPA** (`Config`), la tecla del pulgar derecho junto a Espacio. Sin soltarla, pulsa **RESET** o **BOOT** en el borde exterior de la mitad que quieras reiniciar.
 
 ```text
        Mitad izquierda                Mitad derecha
