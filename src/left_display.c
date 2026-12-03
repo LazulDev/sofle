@@ -23,7 +23,11 @@ static int restore_view(const char *name, size_t len, settings_read_cb read, voi
     if (len != sizeof(saved)) return -EINVAL;
     int count = read(arg, &saved, sizeof(saved));
     if (count < 0) return count;
-    if (count != sizeof(saved) || saved >= VIEW_COUNT) return -EINVAL;
+    if (count != sizeof(saved)) return -EINVAL;
+    /* The former gauge (3) and graph (4) both restore to the graph. */
+    const uint8_t legacy_graph = 4;
+    if (saved == legacy_graph) saved = GRAPH;
+    if (saved >= VIEW_COUNT) return -EINVAL;
     atomic_set(&selected, saved);
     return 0;
 }

@@ -37,14 +37,14 @@ static void capture(const char *side, unsigned index) {
 int main(void) {
     lv_scr_load(left_display_create());
     const uint8_t samples[] = {3,5,9,14,21,28,35,40,37,32,29,34,
-                               42,47,39,31,26,22,30,36,41,33,28,32};
+                               64,80,85,58,26,22,30,36,41,33,28,32};
     for (size_t i = 0; i < ARRAY_SIZE(samples); ++i) {
         left.wpm = samples[i];
         advance(1000);
     }
     const enum display_signal signals[VIEW_COUNT] = {
-        [BONGO] = SIG_BT, [LUNA] = SIG_BT_OPEN, [NUMBER] = SIG_BT_OFFLINE,
-        [GAUGE] = SIG_USB, [GRAPH] = SIG_BT,
+        [BONGO] = SIG_BT, [MORE] = SIG_BT_OPEN, [NUMBER] = SIG_BT_OFFLINE,
+        [GRAPH] = SIG_BT,
     };
     for (int i = 0; i < VIEW_COUNT; ++i) {
         left.view = i;

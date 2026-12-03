@@ -4,19 +4,22 @@
 #include "art/bongo_rest.h"
 #include "art/bongo_tap.h"
 #include "art/bongo_fast.h"
-#include "art/luna_sit.h"
-#include "art/luna_walk.h"
-#include "art/luna_run.h"
+#include "art/more_sit.h"
+#include "art/more_walk.h"
+#include "art/more_run.h"
+
+enum { GRAPH_TOP = 65, GRAPH_BOTTOM = 97 };
 
 static struct mono_screen panel;
 static uint8_t history[24];
 static uint32_t last_sample;
 
-static void draw_gauge(unsigned value, unsigned goal, int cy, int radius) {
+static void draw_gauge(unsigned value, unsigned goal) {
     static const int8_t rim[][2] = {
         {-32,0},{-31,-8},{-28,-16},{-23,-23},{-16,-28},{-8,-31},{0,-32},
         {8,-31},{16,-28},{23,-23},{28,-16},{31,-8},{32,0},
     };
+    const int cy = 57, radius = 14;
     const int cx = VIEW_W / 2;
     int previous_x = cx - radius, previous_y = cy;
     for (unsigned i = 0; i < sizeof(rim) / sizeof(rim[0]); ++i) {
@@ -70,7 +73,7 @@ static void refresh(lv_timer_t *timer) {
     uint32_t now = lv_tick_get();
     if (now - last_sample >= 1000) {
         memmove(history, history + 1, sizeof(history) - 1);
-        history[23] = value * 30 / goal;
+        history[sizeof(history) - 1] = value * (GRAPH_BOTTOM - GRAPH_TOP) / goal;
         last_sample = now;
     }
     clear_panel(&panel);
@@ -86,40 +89,45 @@ static void refresh(lv_timer_t *timer) {
     } else {
         lettering(&panel, 4, 105, "WPM", 1);
         lettering(&panel, VIEW_W - 4 - ((int)strlen(text) * 6 - 1), 105, text, 1);
-        if (state.view == GAUGE) {
-            draw_gauge(value, goal, 94, 29);
-        } else if (state.view == GRAPH) {
-            draw_gauge(value, goal, 57, 14);
-            const int left = 4, right = 64, top = 65, bottom = 97;
-            for (int y = top; y <= bottom; y += 8)
+        if (state.view == GRAPH) {
+            draw_gauge(value, goal);
+            const int left = 4, right = 64;
+            for (int y = GRAPH_TOP; y <= GRAPH_BOTTOM; y += 8)
                 for (int x = left; x <= right; x += 2) pixel(&panel, x, y);
             for (int x = left; x <= right; x += 10)
-                for (int y = top; y <= bottom; y += 2) pixel(&panel, x, y);
+                for (int y = GRAPH_TOP; y <= GRAPH_BOTTOM; y += 2) pixel(&panel, x, y);
             const int step_count = sizeof(history) - 1;
             for (int i = 1; i <= step_count; ++i) {
                 int previous_x = left + (right - left) * (i - 1) / step_count;
                 int x = left + (right - left) * i / step_count;
-                int previous_y = bottom - history[i - 1];
-                int y = bottom - history[i];
+                int previous_y = GRAPH_BOTTOM - history[i - 1];
+                int y = GRAPH_BOTTOM - history[i];
                 line(&panel, previous_x, previous_y, x, y);
                 /* Offset across the segment so steep sections also get a second pixel. */
                 if (abs(y - previous_y) > x - previous_x) {
                     line(&panel, previous_x - 1, previous_y, x - 1, y);
                 } else {
-                    line(&panel, previous_x, previous_y - 1, x, y - 1);
+                    int offset = previous_y == GRAPH_TOP || y == GRAPH_TOP ? 1 : -1;
+                    line(&panel, previous_x, previous_y + offset, x, y + offset);
                 }
             }
         } else {
             const struct sprite *pet;
             unsigned interval;
+            int scale_percent;
             if (state.view == BONGO) {
                 pet = state.wpm < 5 ? &bongo_rest : state.wpm < 70 ? &bongo_tap : &bongo_fast;
                 interval = state.wpm < 30 ? 1000 : state.wpm < 70 ? 250 : 100;
+                scale_percent = 120;
             } else {
-                pet = state.wpm < 15 ? &luna_sit : state.wpm < 70 ? &luna_walk : &luna_run;
+                pet = state.wpm < 15 ? &more_sit : state.wpm < 70 ? &more_walk : &more_run;
                 interval = state.wpm < 15 ? 480 : 100;
+                scale_percent = 200;
             }
-            sprite_draw(&panel, pet, now / interval, (VIEW_W-pet->width)/2, 76-pet->height/2);
+            int width = pet->width * scale_percent / 100;
+            int height = pet->height * scale_percent / 100;
+            sprite_draw_scaled(&panel, pet, now / interval, (VIEW_W - width) / 2,
+                               76 - height / 2, scale_percent);
         }
     }
     draw_profiles(state.profile_count, state.profile);

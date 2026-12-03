@@ -60,14 +60,27 @@ static inline void line(struct mono_screen *p, int x, int y, int end_x, int end_
     }
 }
 
-static inline void sprite_draw(struct mono_screen *p, const struct sprite *s,
-                               unsigned frame, int x, int y) {
+static inline void sprite_draw_scaled(struct mono_screen *p, const struct sprite *s,
+                                      unsigned frame, int x, int y, int scale_percent) {
     int stride = (s->width + 7) / 8;
     const uint8_t *bits = s->bits + frame % s->frames * stride * s->height;
-    for (int j = 0; j < s->height; ++j)
-        for (int i = 0; i < s->width; ++i)
-            if (bits[j * stride + i / 8] & (0x80 >> (i % 8)))
-                pixel(p, x + i, y + j);
+    for (int j = 0; j < s->height; ++j) {
+        int top = y + j * scale_percent / 100;
+        int bottom = y + (j + 1) * scale_percent / 100;
+        for (int i = 0; i < s->width; ++i) {
+            if (!(bits[j * stride + i / 8] & (0x80 >> (i % 8)))) continue;
+            int left = x + i * scale_percent / 100;
+            int right = x + (i + 1) * scale_percent / 100;
+            for (int py = top; py < bottom; ++py)
+                for (int px = left; px < right; ++px)
+                    pixel(p, px, py);
+        }
+    }
+}
+
+static inline void sprite_draw(struct mono_screen *p, const struct sprite *s,
+                               unsigned frame, int x, int y) {
+    sprite_draw_scaled(p, s, frame, x, y, 100);
 }
 
 /* Five columns per glyph, low bit at the top. */

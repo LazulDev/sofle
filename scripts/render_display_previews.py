@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "display-previews"
-WIDTH, HEIGHT, SCALE = 160, 68, 4
+WIDTH, HEIGHT, SCALE = 160, 68, 2
 FONT = ImageFont.load_default()
 
 
@@ -21,23 +21,21 @@ def scaled(image: Image.Image) -> Image.Image:
     return portrait.resize((HEIGHT * SCALE, WIDTH * SCALE), Image.Resampling.NEAREST)
 
 
-def sheet(items: list[tuple[str, Image.Image]], columns: int = 3) -> Image.Image:
+def sheet(items: list[tuple[str, Image.Image]]) -> Image.Image:
     label_height = 22
-    cell_width, cell_height = HEIGHT * SCALE, WIDTH * SCALE + label_height
-    rows = (len(items) + columns - 1) // columns
-    result = Image.new("RGB", (columns * cell_width, rows * cell_height), "#18181b")
+    cell_width, capture_height = HEIGHT * SCALE, WIDTH * SCALE
+    result = Image.new("RGB", (len(items) * cell_width, capture_height + label_height), "#18181b")
     draw = ImageDraw.Draw(result)
     for index, (label, preview) in enumerate(items):
-        x = index % columns * cell_width
-        y = index // columns * cell_height
-        result.paste(scaled(preview).convert("RGB"), (x, y))
-        draw.text((x + 8, y + WIDTH * SCALE + 5), label, fill="white", font=FONT)
+        x = index * cell_width
+        result.paste(scaled(preview).convert("RGB"), (x, 0))
+        draw.text((x + 8, capture_height + 5), label, fill="white", font=FONT)
     return result
 
 
 def render(simulator: Path) -> dict[Path, Image.Image]:
     labels = {
-        "left": ["Bongo Cat", "Luna", "Número", "Velocímetro", "Gráfica"],
+        "left": ["Bongo Cat", "More", "Número", "Gráfica"],
         "right": ["Cristal", "Gato", "Cabeza 3D", "Astronauta", "Pikachu", "LazulDev"],
     }
     run = subprocess.run([simulator.resolve(), "-no-rt", "-stop_at=60"], stdout=subprocess.PIPE,

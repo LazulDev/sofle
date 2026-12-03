@@ -4,9 +4,9 @@
 #include <lvgl.h>
 #include "display_message.h"
 
-#define SOFLE_WPM_GOAL 50
+#define SOFLE_WPM_GOAL 80
 
-enum view { BONGO, LUNA, NUMBER, GAUGE, GRAPH, VIEW_COUNT };
+enum view { BONGO, MORE, NUMBER, GRAPH, VIEW_COUNT };
 enum scene { CRYSTAL, CAT, HEAD, ASTRONAUT, PIKACHU, LOGO, SCENE_COUNT };
 
 struct left_display_state {

@@ -57,14 +57,14 @@ Para cambiar de vista, mantén pulsada **CAPA** y pulsa la tecla indicada. Cada 
 
 | Pantalla | Teclas en Config | Vistas en orden |
 | --- | --- | --- |
-| Izquierda | **B** | Bongo Cat, Luna, número, velocímetro y gráfica |
+| Izquierda | **B** | Bongo Cat, More, número y gráfica |
 | Derecha | **N** | Cristal giratorio, gato, cabeza 3D, astronauta, Pikachu y logo LazulDev con cursor parpadeante |
 
-La izquierda recuerda la vista al reiniciar. El velocímetro y la gráfica tienen una escala de **0 a 50 WPM**. La gráfica recoge una muestra por segundo durante 24 segundos. La derecha arranca con el cristal. En el pie de cualquier escena aparece una **A** negra sobre fondo blanco mientras Caps Lock está activo y un **LED** mientras la iluminación RGB de esa mitad está encendida.
+La izquierda recuerda la vista al reiniciar. La gráfica usa una escala de **0 a 80 WPM** y recoge una muestra por segundo durante 24 segundos. La derecha arranca con el cristal. En el pie de cualquier escena aparece una **A** negra sobre fondo blanco mientras Caps Lock está activo y un **LED** mientras la iluminación RGB de esa mitad está encendida.
 
 ### Previsualización
 
-Zephyr ejecuta en `native_posix_64` los mismos widgets LVGL que el firmware y captura las filas que recibe el panel simulado de **160 × 68 píxeles, a 1 bit por píxel**. La batería, la conexión, la capa y las muestras de WPM son datos de ejemplo reproducibles. Cada celda amplía una captura 4× sin interpolación.
+Zephyr ejecuta en `native_posix_64` los mismos widgets LVGL que el firmware y captura las filas que recibe el panel simulado de **160 × 68 píxeles, a 1 bit por píxel**. La batería, la conexión, la capa y las muestras de WPM son datos de ejemplo reproducibles. Cada celda amplía una captura 2× sin interpolación.
 
 #### Mitad izquierda
 

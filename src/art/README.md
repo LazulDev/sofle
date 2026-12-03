@@ -1,4 +1,4 @@
-The Bongo Cat, Luna, crystal, cat, head, spaceman and Pokémon frame data
+The Bongo Cat, More (originally Luna), crystal, cat, head, spaceman and Pokémon frame data
 come from boards/shields/nice_oled/assets in codekeeb/zmk-nice-oled,
 revision 1330564ca2ec5ed1371d487322a54d4bdeb13c32. See LICENSE.
 Frames use the original 1-bit pixels packed MSB-first with row padding.
