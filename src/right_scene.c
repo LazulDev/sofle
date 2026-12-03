@@ -5,7 +5,7 @@
 #include "art/head.h"
 #include "art/spaceman.h"
 #include "art/pokemon.h"
-#include "art/lazul_gem.h"
+#include "art/lazul_logo.h"
 
 static struct mono_screen panel;
 static const struct {
@@ -14,7 +14,7 @@ static const struct {
 } scenes[SCENE_COUNT] = {
     [CRYSTAL] = {&crystal, 60}, [CAT] = {&cat, 120},
     [HEAD] = {&head, 100}, [ASTRONAUT] = {&spaceman, 100},
-    [PIKACHU] = {&pokemon, 100}, [LOGO] = {&lazul_gem, 100},
+    [PIKACHU] = {&pokemon, 100}, [LOGO] = {.interval = 530},
 };
 
 /* White tile with a cutout A and an outlined LED, both 11 by 11 pixels. */
@@ -46,7 +46,8 @@ static void refresh_scene(lv_timer_t *timer) {
         started = now;
     }
     const struct sprite *art = scenes[scene].art;
-    unsigned frame = (now - started) / scenes[scene].interval % art->frames;
+    unsigned frames = scene == LOGO ? 2 : art->frames;
+    unsigned frame = (now - started) / scenes[scene].interval % frames;
     static unsigned last_frame, last_battery;
     static bool last_usb_powered, last_caps_lock, last_rgb_on;
     static enum display_signal last_signal;
@@ -66,11 +67,10 @@ static void refresh_scene(lv_timer_t *timer) {
     draw_signal(&panel, state.signal);
     draw_battery(&panel, state.battery, state.usb_powered);
     lettering(&panel, 6, 40, distribution_names[state.distribution], 1);
-    int center_y = scene == LOGO ? 73 : 94;
-    sprite_draw(&panel, art, frame, (VIEW_W - art->width) / 2, center_y - art->height / 2);
     if (scene == LOGO) {
-        centered(&panel, 104, "LAZUL", 2);
-        centered(&panel, 125, "D E V", 1);
+        draw_lazul_logo(&panel, 94 - LAZUL_LOGO_HEIGHT / 2, frame == 0);
+    } else {
+        sprite_draw(&panel, art, frame, (VIEW_W - art->width) / 2, 94 - art->height / 2);
     }
     if (state.caps_lock) sprite_draw(&panel, &caps_icon, 0, 18, 144);
     if (state.rgb_on) sprite_draw(&panel, &rgb_icon, 0, 40, 144);
