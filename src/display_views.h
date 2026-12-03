@@ -18,6 +18,7 @@ struct left_display_state {
 };
 
 struct right_display_state {
+    enum write_distribution distribution;
     enum scene scene;
     unsigned battery;
     bool usb_powered, caps_lock, rgb_on;

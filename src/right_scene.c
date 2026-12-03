@@ -29,6 +29,10 @@ static const uint8_t rgb_pixels[] = {
 static const struct sprite caps_icon = {11, 11, 1, caps_pixels};
 static const struct sprite rgb_icon = {11, 11, 1, rgb_pixels};
 
+static const char *const distribution_names[DIST_COUNT] = {
+    [DIST_ISO] = "ISO", [DIST_COLEMAK] = "COLEMAK", [DIST_DVRAK] = "DVRAK",
+};
+
 static void refresh_scene(lv_timer_t *timer) {
     (void)timer;
     static uint32_t started;
@@ -46,19 +50,23 @@ static void refresh_scene(lv_timer_t *timer) {
     static unsigned last_frame, last_battery;
     static bool last_usb_powered, last_caps_lock, last_rgb_on;
     static enum display_signal last_signal;
+    static enum write_distribution last_distribution;
     if (!changed && frame == last_frame && state.battery == last_battery &&
         state.usb_powered == last_usb_powered && state.signal == last_signal &&
-        state.caps_lock == last_caps_lock && state.rgb_on == last_rgb_on) return;
+        state.caps_lock == last_caps_lock && state.rgb_on == last_rgb_on &&
+        state.distribution == last_distribution) return;
     last_frame = frame;
     last_battery = state.battery;
     last_usb_powered = state.usb_powered;
     last_caps_lock = state.caps_lock;
     last_rgb_on = state.rgb_on;
     last_signal = state.signal;
+    last_distribution = state.distribution;
     clear_panel(&panel);
     draw_signal(&panel, state.signal);
     draw_battery(&panel, state.battery, state.usb_powered);
-    int center_y = scene == LOGO ? 68 : 94;
+    lettering(&panel, 6, 40, distribution_names[state.distribution], 1);
+    int center_y = scene == LOGO ? 73 : 94;
     sprite_draw(&panel, art, frame, (VIEW_W - art->width) / 2, center_y - art->height / 2);
     if (scene == LOGO) {
         centered(&panel, 104, "LAZUL", 2);

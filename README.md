@@ -19,6 +19,18 @@ La flecha discontinua que atraviesa una línea indica una tecla transparente. La
 
 En la capa **Config**, pulsa la tecla de la bombilla con una A si la iluminación se ve blanca. Restaura la saturación al 100 % y fija el tono en 90° y el brillo en el 40 %. Después puedes recorrer los colores con ↑ y ↓.
 
+### Cambiar de distribución
+
+Deja **Español ISO** como fuente de entrada en macOS. Mantén pulsado el pulgar derecho junto a Espacio para abrir **Config** y pulsa una de estas posiciones de la fila numérica.
+
+| Posición | Distribución |
+| --- | --- |
+| **7** | **WRITE(ISO)** · QWERTY español |
+| **8** | **WRITE(C)** · Colemak con Ñ encima de O y acento español |
+| **9** | **WRITE(D)** · Dvorak-ES de Ignacio Fernández Galván |
+
+La distribución seleccionada sigue activa al soltar el pulgar. La pantalla izquierda muestra **WRITE** en las tres distribuciones. En la derecha, debajo de **BAT**, aparece **ISO**, **COLEMAK** o **DVRAK**. Al reiniciar el teclado se vuelve a la distribución ISO. Desde las tres distribuciones, el pulgar izquierdo abre **Symbols** y el derecho abre **Config**.
+
 ### Atajos de reinicio y flasheo
 
 Mantén pulsada **CAPA** (`BT | RGB | Sound`), la tecla del pulgar derecho junto a Espacio. Sin soltarla, pulsa **RESET** o **BOOT** en el borde exterior de la mitad que quieras reiniciar.

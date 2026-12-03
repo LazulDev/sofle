@@ -6,7 +6,10 @@ enum display_message {
     DISPLAY_MSG_CAPS_LOCK = 5,
     SIG_UPDATE,
     CAPS_SYNC,
+    DISTRIBUTION_SYNC,
 };
+
+enum write_distribution { DIST_ISO, DIST_COLEMAK, DIST_DVRAK, DIST_COUNT };
 
 enum display_signal { SIG_UNKNOWN, SIG_USB, SIG_BT, SIG_BT_OFFLINE, SIG_BT_OPEN };
 

@@ -15,7 +15,7 @@
 
 #include "display_views.h"
 
-static atomic_t scene_index, host_caps_lock, host_signal;
+static atomic_t scene_index, host_caps_lock, host_signal, host_distribution;
 
 static int display_link_changed(const zmk_event_t *event) {
     if (!as_zmk_split_peripheral_status_changed(event)->connected) {
@@ -33,6 +33,7 @@ struct right_display_state right_display_read(void) {
     zmk_rgb_underglow_get_state(&rgb_on);
 #endif
     return (struct right_display_state){
+        .distribution = atomic_get(&host_distribution),
         .signal = atomic_get(&host_signal),
         .scene = atomic_get(&scene_index),
         .battery = zmk_battery_state_of_charge(),
@@ -55,6 +56,8 @@ static int press(struct zmk_behavior_binding *binding, struct zmk_behavior_bindi
         atomic_set(&host_signal, binding->param2);
     } else if (binding->param1 == DISPLAY_MSG_CAPS_LOCK || binding->param1 == CAPS_SYNC) {
         atomic_set(&host_caps_lock, !!binding->param2);
+    } else if (binding->param1 == DISTRIBUTION_SYNC && binding->param2 < DIST_COUNT) {
+        atomic_set(&host_distribution, binding->param2);
     }
 #endif
     return ZMK_BEHAVIOR_OPAQUE;

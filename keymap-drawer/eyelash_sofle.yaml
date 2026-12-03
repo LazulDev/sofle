@@ -1,6 +1,6 @@
 layout: {zmk_keyboard: eyelash_sofle}
 layers:
-  Write:
+  WRITE(ISO):
   - $$mdi:keyboard-esc$$
   - {t: '1', h: '|', s: '!'}
   - {t: '2', h: '@', s: '"'}
@@ -65,6 +65,136 @@ layers:
   - $$mdi:apple-keyboard-option$$
   - {t: '$$mdi:keyboard-return$$', type: enter}
   - $$mdi:backspace-reverse-outline$$
+  WRITE(C):
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - F
+  - P
+  - G
+  - {t: $$layer-pass-through$$, type: trans}
+  - J
+  - L
+  - U
+  - Y
+  - Ñ
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - R
+  - S
+  - T
+  - D
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - N
+  - E
+  - I
+  - O
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - K
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  WRITE(D):
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: ., h: …, s: ':'}
+  - {t: ',', h: „, s: ;}
+  - Ñ
+  - P
+  - Y
+  - {t: $$layer-pass-through$$, type: trans}
+  - F
+  - G
+  - C
+  - H
+  - L
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - O
+  - E
+  - U
+  - I
+  - {t: $$layer-pass-through$$, type: trans}
+  - D
+  - R
+  - T
+  - N
+  - S
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: '-', s: _}
+  - Q
+  - J
+  - K
+  - X
+  - {t: $$layer-pass-through$$, type: trans}
+  - B
+  - {t: $$layer-pass-through$$, type: trans}
+  - W
+  - V
+  - Z
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
   Symbols:
   - F1
   - F2
@@ -139,9 +269,9 @@ layers:
   - {type: none}
   - {t: '$$mdi:arrow-up-bold$$', h: Color}
   - {type: none}
-  - {type: none}
-  - {type: none}
-  - {type: none}
+  - WRITE(ISO)
+  - WRITE(C)
+  - WRITE(D)
   - {type: none}
   - {type: none}
   - {type: none}
