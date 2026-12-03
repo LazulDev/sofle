@@ -37,6 +37,54 @@ Mantén pulsada **CAPA** (`BT | RGB | Sound`), la tecla del pulgar derecho junto
 
 Cada atajo actúa solo sobre la mitad donde lo pulsas. El reinicio normal conserva los emparejamientos Bluetooth y la configuración guardada.
 
+## Pantallas
+
+Cada mitad muestra su propio porcentaje de batería y un icono de la salida activa (USB o BLE). En BLE, el icono muestra ondas cuando el perfil activo está sin emparejar, aparece tachado cuando está emparejado pero desconectado y muestra el símbolo de Bluetooth cuando está conectado. La izquierda indica también el perfil activo (del 1 al 5) y la capa.
+
+Para cambiar de vista, mantén pulsada **CAPA** y pulsa la tecla indicada. Cada toque avanza una vista.
+
+| Pantalla | Teclas en Config | Vistas en orden |
+| --- | --- | --- |
+| Izquierda | **B** | Bongo Cat, Luna, número, velocímetro y gráfica |
+| Derecha | **N** | Cristal giratorio, gato, cabeza 3D, astronauta, Pikachu y monograma LazulDev |
+
+La izquierda recuerda la vista al reiniciar. El velocímetro y la gráfica tienen una escala de **0 a 50 WPM**. La gráfica recoge una muestra por segundo durante 24 segundos. La derecha arranca con el cristal. En el pie de cualquier escena aparece una **A** negra sobre fondo blanco mientras Caps Lock está activo y un **LED** mientras la iluminación RGB de esa mitad está encendida.
+
+### Previsualización
+
+Zephyr ejecuta en `native_posix_64` los mismos widgets LVGL que el firmware y captura las filas que recibe el panel simulado de **160 × 68 píxeles, a 1 bit por píxel**. La batería, la conexión, la capa y las muestras de WPM son datos de ejemplo reproducibles. Cada celda amplía una captura 4× sin interpolación.
+
+#### Mitad izquierda
+
+![Vistas de la pantalla izquierda](./docs/display-previews/left-views.png)
+
+#### Mitad derecha
+
+![Escenas de la pantalla derecha](./docs/display-previews/right-scenes.png)
+
+El workflow **Render display previews** compila el simulador, comprueba que dos ejecuciones producen las mismas galerías y actualiza los PNG. Para reproducirlo en Linux con GCC, CMake, Ninja, gperf y device-tree-compiler, ejecuta desde la raíz del repo en un entorno virtual Python 3.12:
+
+```shell
+repo="$PWD"
+python -m pip install west PyYAML Pillow==13.0.0
+mkdir -p build/preview-workspace
+cd build/preview-workspace
+# Solo la primera vez, en un directorio vacío
+python "$repo/scripts/display_sim/setup_workspace.py"
+ZEPHYR_TOOLCHAIN_VARIANT=host west build -b native_posix_64 -s "$repo/scripts/display_sim" -d "$repo/build/preview"
+cd "$repo"
+python scripts/render_display_previews.py
+```
+
+## Mejoras futuras
+
+Funcionalidades previstas y propuestas para explorar en este teclado:
+
+- **Batería:** incorporar una curva de descarga LiPo para estimar el porcentaje de carga con más precisión.
+- **Efectos RGB:** incorporar los efectos del repositorio de referencia que falten, salvo Heatmap, respetando los controles RGB actuales.
+- **Heatmap:** explorar la viabilidad de iluminar cada tecla al pulsarla y apagarla progresivamente, según las posibilidades del hardware.
+- **Indicaciones RGB por capa:** explorar la viabilidad de destacar con colores la capa activa y sus funciones, superponiéndolos al efecto RGB.
+
 ## Compilación
 El firmware se compila automáticamente a través de GitHub Actions al realizar un «push». Descarga los archivos .uf2 desde la pestaña «Actions».
 

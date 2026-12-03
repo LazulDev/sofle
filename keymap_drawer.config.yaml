@@ -125,6 +125,8 @@ parse_config:
     type: trans
 
   raw_binding_map:
+    "&wpm_view": {tap: '$$mdi:monitor$$', hold: WPM}
+    "&scene 1 0": {tap: '$$mdi:monitor$$', hold: Escena}
     "&rgb_ug RGB_HUI": {tap: '$$mdi:arrow-up-bold$$', hold: Color}
     "&rgb_ug RGB_HUD": {tap: '$$mdi:arrow-down-bold$$', hold: Color}
     "&rgb_ug RGB_EFR": {tap: '$$mdi:arrow-left-bold$$', hold: Efecto}

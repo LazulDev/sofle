@@ -1,0 +1,10 @@
+&sdl_dc { status = "disabled"; };
+
+/ {
+    chosen { zephyr,display = &preview; };
+    preview: preview-display {
+        compatible = "sofle-preview-display";
+        width = <160>;
+        height = <68>;
+    };
+};
