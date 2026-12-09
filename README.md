@@ -98,7 +98,7 @@ Funcionalidades previstas y propuestas para explorar en este teclado:
 - **Indicaciones RGB por capa:** explorar la viabilidad de destacar con colores la capa activa y sus funciones, superponiéndolos al efecto RGB.
 
 ## Compilación
-El firmware se compila automáticamente a través de GitHub Actions al realizar un «push». Descarga los archivos .uf2 desde la pestaña «Actions».
+Para compilar el firmware, abre **Actions → Build ZMK firmware → Run workflow**, selecciona la rama `main` y pulsa **Run workflow** para iniciar la compilación. Cuando termine correctamente, abre esa ejecución y descarga el artefacto con los archivos `.uf2` desde **Artifacts**.
 
 
 ## Flasheo
