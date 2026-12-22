@@ -126,15 +126,12 @@ parse_config:
     type: trans
 
   raw_binding_map:
-    "&wpm_view": {tap: '$$mdi:monitor$$', hold: WPM}
-    "&scene 1 0": {tap: '$$mdi:monitor$$', hold: Escena}
-    "&rgb_ug RGB_HUI": {tap: '$$mdi:arrow-up-bold$$', hold: Color}
-    "&rgb_ug RGB_HUD": {tap: '$$mdi:arrow-down-bold$$', hold: Color}
-    "&rgb_ug RGB_EFR": {tap: '$$mdi:arrow-left-bold$$', hold: Efecto}
-    "&rgb_ug RGB_EFF": {tap: '$$mdi:arrow-right-bold$$', hold: Efecto}
-    "&rgb_ug RGB_COLOR_HSB(90,100,40)": '$$mdi:lightbulb-auto-outline$$'
-    "&rgb_ug RGB_TOG": $$mdi:lightbulb-outline$$
     "&backtick": "`"
+    "&caret": "^"
+    "&ht ES_PIPE ES_EXCL": {tap: "!", hold: "|"}
+    "&ht ES_SEMI COMMA": {tap: ",", hold: ";"}
+    "&ht ES_COLON DOT": {tap: ".", hold: ":"}
+    "&soft_off": $$mdi:power-standby$$
     # Layers
     "&ltq 1 BACKSPACE":
       tap:  $$mdi:backspace$$
@@ -299,6 +296,17 @@ parse_config:
     ES_LT: "<"
     ES_GT: ">"
     ES_PIPE: "|"
+    ES_AT: "@"
+    ES_HASH: "#"
+    ES_DLLR: "$"
+    ES_PRCNT: "%"
+    ES_AMPS: "&"
+    ES_EQUAL: "="
+    ES_FSLH: "/"
+    ES_SQT: "'"
+    ES_DQT: '"'
+    LS(ES_N_TILDE): "Ñ"
+    RA(E): "€"
 
     # Symbols
     EXCLAMATION: "!"

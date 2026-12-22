@@ -4,7 +4,7 @@
 
 static struct left_display_state left = {
     .goal = SOFLE_WPM_GOAL, .battery = 84, .usb_powered = true, .profile = 1, .profile_count = 5,
-    .signal = SIG_BT, .layer = "WRITE",
+    .signal = SIG_BT, .layer = "BASE",
 };
 static struct right_display_state right = {
     .battery = 76, .signal = SIG_BT, .caps_lock = true, .rgb_on = true,
@@ -55,7 +55,6 @@ int main(void) {
     lv_scr_load(right_display_create());
     for (int i = 0; i < SCENE_COUNT; ++i) {
         right.scene = i;
-        right.distribution = i % DIST_COUNT;
         /* Show the face and the Pokémon after their opening frames. */
         unsigned dwell = 300;
         if (i == HEAD) dwell = 600;

@@ -17,23 +17,24 @@ En las teclas de escritura, el carácter central corresponde a una pulsación no
 
 La flecha discontinua que atraviesa una línea indica una tecla transparente. La pulsación pasa a las capas activas inferiores hasta encontrar una asignación.
 
-En la capa **Config**, pulsa la tecla de la bombilla con una A si la iluminación se ve blanca. Restaura la saturación al 100 % y fija el tono en 90° y el brillo en el 40 %. Después puedes recorrer los colores con ↑ y ↓.
+La distribución sigue la del [Corne](https://github.com/LazulDev/corne) para poder alternar entre los dos teclados. Las teclas que el Corne no tiene quedan sin función: la fila de números, los dos pulgares exteriores de cada mitad, la rueda y la cruceta.
 
-### Cambiar de distribución
+Deja **Español ISO** como fuente de entrada en macOS. El Corne usa **ABC Extended**, así que cada teclado envía códigos distintos para escribir los mismos caracteres.
 
-Deja **Español ISO** como fuente de entrada en macOS. Mantén pulsado el pulgar derecho junto a Espacio para abrir **Config** y pulsa una de estas posiciones de la fila numérica.
+| Capa | Cómo se abre | Contenido |
+| --- | --- | --- |
+| **BASE** | Siempre activa | QWERTY con Ñ y acento |
+| **SYM** | Pulgar derecho interior | Símbolos |
+| **NUMAV** | Pulgar izquierdo interior | Números y navegación |
+| **SYS** | Los dos pulgares interiores a la vez | Bluetooth, brillo, multimedia, apagado, RESET y BOOT |
 
-| Posición | Distribución |
-| --- | --- |
-| **7** | **WRITE(ISO)** · QWERTY español |
-| **8** | **WRITE(C)** · Colemak con Ñ encima de O y acento español |
-| **9** | **WRITE(D)** · Dvorak-ES de Ignacio Fernández Galván |
+En **BASE**, mantén pulsada la coma para escribir `;` y el punto para escribir `:`. En **SYM**, mantén pulsada `!` para escribir `|`.
 
-La distribución seleccionada sigue activa al soltar el pulgar. La pantalla izquierda muestra **WRITE** en las tres distribuciones. En la derecha, debajo de **BAT**, aparece **ISO**, **COLEMAK** o **DVRAK**. Al reiniciar el teclado se vuelve a la distribución ISO. Desde las tres distribuciones, el pulgar izquierdo abre **Symbols** y el derecho abre **Config**.
+Para apagar el teclado, abre **SYS** y mantén pulsada durante 2 segundos la tecla de **Borrar**.
 
 ### Atajos de reinicio y flasheo
 
-Mantén pulsada **CAPA** (`Config`), la tecla del pulgar derecho junto a Espacio. Sin soltarla, pulsa **RESET** o **BOOT** en el borde exterior de la mitad que quieras reiniciar.
+Mantén pulsadas las dos teclas **CAPA**, los pulgares interiores de cada mitad, para abrir `SYS`. Sin soltarlas, pulsa **RESET** o **BOOT** en el borde exterior de la mitad que quieras reiniciar.
 
 ```text
        Mitad izquierda                Mitad derecha
@@ -41,11 +42,11 @@ Mantén pulsada **CAPA** (`Config`), la tecla del pulgar derecho junto a Espacio
    [  ][  ][  ][  ][  ][  ]    [  ][  ][  ][  ][  ][  ]
 [RESET][  ][  ][  ][  ][  ]    [  ][  ][  ][  ][  ][RESET]
 [BOOT ][  ][  ][  ][  ][  ]    [  ][  ][  ][  ][  ][BOOT ]
-           [  ][  ][  ][  ][  ]    [CAPA][  ][  ][  ][  ]
+         [  ][  ][  ][  ][CAPA]    [CAPA][  ][  ][  ][  ]
 ```
 
 - **RESET** (`&sys_reset`) reinicia la mitad con el firmware instalado. Ocupa la posición de **Caps Lock** a la izquierda y del **acento** (`´`) a la derecha.
-- **BOOT** (`&bootloader`) abre el gestor de arranque para cargar un nuevo `.uf2`. Está justo debajo de RESET, en **Shift izquierdo** o **¡/¿**.
+- **BOOT** (`&bootloader`) abre el gestor de arranque para cargar un nuevo `.uf2`. Está justo debajo de RESET, en **Shift izquierdo** o **Esc**.
 
 Cada atajo actúa solo sobre la mitad donde lo pulsas. El reinicio normal conserva los emparejamientos Bluetooth y la configuración guardada.
 
@@ -53,14 +54,9 @@ Cada atajo actúa solo sobre la mitad donde lo pulsas. El reinicio normal conser
 
 Cada mitad muestra su propio porcentaje de batería y un icono de la salida activa (USB o BLE). En BLE, el icono muestra ondas cuando el perfil activo está sin emparejar, aparece tachado cuando está emparejado pero desconectado y muestra el símbolo de Bluetooth cuando está conectado. La izquierda indica también el perfil activo (del 1 al 5) y la capa.
 
-Para cambiar de vista, mantén pulsada **CAPA** y pulsa la tecla indicada. Cada toque avanza una vista.
+La izquierda muestra la última vista guardada: Bongo Cat, More, número o gráfica. La gráfica usa una escala de **0 a 80 WPM** y recoge una muestra por segundo durante 24 segundos. La derecha muestra el cristal giratorio. En su pie aparece una **A** negra sobre fondo blanco mientras Caps Lock está activo y un **LED** mientras la iluminación RGB de esa mitad está encendida.
 
-| Pantalla | Teclas en Config | Vistas en orden |
-| --- | --- | --- |
-| Izquierda | **B** | Bongo Cat, More, número y gráfica |
-| Derecha | **N** | Cristal giratorio, gato, cabeza 3D, astronauta, Pikachu y logo LazulDev con cursor parpadeante |
-
-La izquierda recuerda la vista al reiniciar. La gráfica usa una escala de **0 a 80 WPM** y recoge una muestra por segundo durante 24 segundos. La derecha arranca con el cristal. En el pie de cualquier escena aparece una **A** negra sobre fondo blanco mientras Caps Lock está activo y un **LED** mientras la iluminación RGB de esa mitad está encendida.
+El keymap no asigna teclas para cambiar de vista ni para controlar la iluminación RGB.
 
 ### Previsualización
 
@@ -93,7 +89,7 @@ python scripts/render_display_previews.py
 Funcionalidades previstas y propuestas para explorar en este teclado:
 
 - **Batería:** incorporar una curva de descarga LiPo para estimar el porcentaje de carga con más precisión.
-- **Efectos RGB:** incorporar los efectos del repositorio de referencia que falten, salvo Heatmap, respetando los controles RGB actuales.
+- **Efectos RGB:** incorporar los efectos del repositorio de referencia que falten, salvo Heatmap.
 - **Heatmap:** explorar la viabilidad de iluminar cada tecla al pulsarla y apagarla progresivamente, según las posibilidades del hardware.
 - **Indicaciones RGB por capa:** explorar la viabilidad de destacar con colores la capa activa y sus funciones, superponiéndolos al efecto RGB.
 
