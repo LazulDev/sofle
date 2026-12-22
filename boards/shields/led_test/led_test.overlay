@@ -1,0 +1,4 @@
+/* Drive more pixels than the 7 configured ones to reveal any extra LED. */
+&led_strip {
+    chain-length = <10>;
+};
