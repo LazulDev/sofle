@@ -49,6 +49,10 @@ Mantén pulsada **CAPA** (`Config`), la tecla del pulgar derecho junto a Espacio
 
 Cada atajo actúa solo sobre la mitad donde lo pulsas. El reinicio normal conserva los emparejamientos Bluetooth y la configuración guardada.
 
+## Iluminación RGB
+
+Cada mitad tiene 7 LED RGB y cada uno ilumina una columna entera. Mientras Caps Lock está activo, la columna exterior izquierda (Esc, Tab, Caps Lock y Shift) se ilumina en blanco y el resto mantiene el efecto elegido. El aviso solo se ve con la iluminación RGB encendida.
+
 ## Pantallas
 
 Cada mitad muestra su propio porcentaje de batería y un icono de la salida activa (USB o BLE). En BLE, el icono muestra ondas cuando el perfil activo está sin emparejar, aparece tachado cuando está emparejado pero desconectado y muestra el símbolo de Bluetooth cuando está conectado. La izquierda indica también el perfil activo (del 1 al 5) y la capa.
