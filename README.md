@@ -51,7 +51,7 @@ Cada atajo actúa solo sobre la mitad donde lo pulsas. El reinicio normal conser
 
 ## Iluminación RGB
 
-Cada mitad tiene 7 LED RGB y cada uno ilumina una columna entera. Mientras Caps Lock está activo, la columna exterior izquierda (Esc, Tab, Caps Lock y Shift) se ilumina en blanco y el resto mantiene el efecto elegido. El aviso solo se ve con la iluminación RGB encendida.
+Cada mitad tiene 7 LED RGB y cada uno ilumina una columna entera. Mientras Caps Lock está activo, la columna exterior izquierda (Esc, Tab, Caps Lock y Shift) se ilumina en blanco y el resto mantiene el efecto elegido. Con la iluminación RGB apagada se enciende solo esa columna y, al desactivar Caps Lock, los LED vuelven a quedarse sin alimentación.
 
 ## Pantallas
 
