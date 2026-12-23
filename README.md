@@ -93,8 +93,7 @@ python scripts/render_display_previews.py
 Funcionalidades previstas y propuestas para explorar en este teclado:
 
 - **Batería:** incorporar una curva de descarga LiPo para estimar el porcentaje de carga con más precisión.
-- **Efectos RGB:** incorporar los efectos del repositorio de referencia que falten, salvo Heatmap, respetando los controles RGB actuales.
-- **Heatmap:** explorar la viabilidad de iluminar cada tecla al pulsarla y apagarla progresivamente, según las posibilidades del hardware.
+- **Efecto visual RGB:** añadir algún efecto vistoso, aún por definir, pensado para los LED de este teclado: 7 por mitad, cada uno ilumina una columna entera.
 - **Indicaciones RGB por capa:** explorar la viabilidad de destacar con colores la capa activa y sus funciones, superponiéndolos al efecto RGB.
 
 ## Compilación
