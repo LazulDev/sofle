@@ -1,14 +1,8 @@
 name: Build ZMK firmware
 on:
   workflow_dispatch:
-    inputs:
-      build_matrix_path:
-        description: "Build matrix file (build-led-test.yaml for the LED test)"
-        default: build.yaml
-        type: string
 
 jobs:
   build:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3.0
-    with:
-      build_matrix_path: ${{ inputs.build_matrix_path }}
+
