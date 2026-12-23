@@ -7,6 +7,20 @@
 
 #include "eyelash_sofle.dtsi"
 
+/ {
+    chosen {
+        zmk,underglow = &caps_lock_strip;
+    };
+
+    /* The last LED lights the outer column, where Caps Lock sits. */
+    caps_lock_strip: caps_lock_strip {
+        compatible = "lazul,caps-lock-strip";
+        led-strip = <&led_strip>;
+        chain-length = <7>;
+        caps-lock-index = <6>;
+    };
+};
+
 &kscan0 {
      col-gpios
          = <&gpio0 3 GPIO_ACTIVE_HIGH>

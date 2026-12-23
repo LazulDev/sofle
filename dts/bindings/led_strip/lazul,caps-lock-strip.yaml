@@ -1,0 +1,16 @@
+description: LED strip wrapper that lights one LED white while Caps Lock is on
+compatible: "lazul,caps-lock-strip"
+include: base.yaml
+properties:
+  led-strip:
+    type: phandle
+    required: true
+    description: LED strip that receives the pixels
+  chain-length:
+    type: int
+    required: true
+    description: Number of LEDs, equal to the chain length of the wrapped strip
+  caps-lock-index:
+    type: int
+    required: true
+    description: Index of the LED that shows Caps Lock
