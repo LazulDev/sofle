@@ -94,7 +94,6 @@ Funcionalidades previstas y propuestas para explorar en este teclado:
 
 - **Batería:** incorporar una curva de descarga LiPo para estimar el porcentaje de carga con más precisión.
 - **Efecto visual RGB:** añadir algún efecto vistoso, aún por definir, pensado para los LED de este teclado: 7 por mitad, cada uno ilumina una columna entera.
-- **Indicaciones RGB por capa:** explorar la viabilidad de destacar con colores la capa activa y sus funciones, superponiéndolos al efecto RGB.
 
 ## Compilación
 Para compilar el firmware, abre **Actions → Build ZMK firmware → Run workflow**, selecciona la rama `main` y pulsa **Run workflow** para iniciar la compilación. Cuando termine correctamente, abre esa ejecución y descarga el artefacto con los archivos `.uf2` desde **Artifacts**.
