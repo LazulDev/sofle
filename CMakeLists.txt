@@ -1,3 +1,7 @@
+if(CONFIG_ZMK_BATTERY_REPORTING AND (CONFIG_BOARD_EYELASH_SOFLE_LEFT OR CONFIG_BOARD_EYELASH_SOFLE_RIGHT))
+  target_sources(app PRIVATE src/battery_curve.c)
+  zephyr_ld_options(-Wl,--wrap=lithium_ion_mv_to_pct)
+endif()
 if(CONFIG_BOARD_EYELASH_SOFLE_LEFT AND CONFIG_ZMK_DISPLAY)
   target_sources(app PRIVATE src/left_display.c src/left_view.c)
 endif()

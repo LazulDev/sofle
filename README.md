@@ -57,6 +57,8 @@ Cada mitad tiene 7 LED RGB y cada uno ilumina una columna entera. Mientras Caps 
 
 Cada mitad muestra su propio porcentaje de batería y un icono de la salida activa (USB o BLE). En BLE, el icono muestra ondas cuando el perfil activo está sin emparejar, aparece tachado cuando está emparejado pero desconectado y muestra el símbolo de Bluetooth cuando está conectado. La izquierda indica también el perfil activo (del 1 al 5) y la capa.
 
+El porcentaje se estima a partir del voltaje con una curva de descarga LiPo típica, definida en `src/battery_curve.c`. Es aproximado: baja algo con las luces encendidas y no es fiable mientras se carga.
+
 Para cambiar de vista, mantén pulsada **CAPA** y pulsa la tecla indicada. Cada toque avanza una vista.
 
 | Pantalla | Teclas en Config | Vistas en orden |
@@ -96,7 +98,6 @@ python scripts/render_display_previews.py
 
 Funcionalidades previstas y propuestas para explorar en este teclado:
 
-- **Batería:** incorporar una curva de descarga LiPo para estimar el porcentaje de carga con más precisión.
 - **Efecto visual RGB:** añadir algún efecto vistoso, aún por definir, pensado para los LED de este teclado: 7 por mitad, cada uno ilumina una columna entera.
 
 ## Compilación
